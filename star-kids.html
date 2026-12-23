@@ -1,0 +1,44 @@
+star-kids.html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Kids ⭐</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#fff2fb;text-align:center;margin:0;color:#42345e}
+header{background:#9b7bea;color:white;padding:25px}
+main{max-width:500px;margin:25px auto;padding:20px}
+.card{background:white;border-radius:20px;padding:20px;margin:15px;box-shadow:0 3px 12px #ddd}
+input,button{padding:12px;margin:8px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{background:#8c6ce5;color:white;border:0}
+</style>
+</head>
+<body>
+<header>
+<h1>⭐ Star Kids ⭐</h1>
+<p>به مدرسه ستاره‌ها خوش آمدید!</p>
+</header>
+<main>
+<div class="card">
+<h2>ورود به مدرسه</h2>
+<input id="username" placeholder="نام کاربری">
+<br>
+<input id="password" type="password" placeholder="رمز عبور">
+<br>
+<button onclick="login()">ورود</button>
+<p id="message"></p>
+</div>
+<div class="card">
+<h2>🌈 درباره Star Kids</h2>
+<p>اینجا یادگیری، دوستی و پیشرفت در کنار هم هستند.</p>
+</div>
+</main>
+<script>
+function login(){
+document.getElementById('message').textContent=
+'سامانه ورود آزمایشی است و هنوز حساب کاربری واقعی تنظیم نشده است.';
+}
+</script>
+</body>
+</html>
