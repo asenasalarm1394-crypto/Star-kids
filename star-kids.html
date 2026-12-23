@@ -1,4 +1,4 @@
-star-kids.html
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -6,39 +6,158 @@ star-kids.html
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Star Kids ⭐</title>
 <style>
-body{font-family:Tahoma,sans-serif;background:#fff2fb;text-align:center;margin:0;color:#42345e}
-header{background:#9b7bea;color:white;padding:25px}
-main{max-width:500px;margin:25px auto;padding:20px}
-.card{background:white;border-radius:20px;padding:20px;margin:15px;box-shadow:0 3px 12px #ddd}
-input,button{padding:12px;margin:8px;border:1px solid #ddd;border-radius:10px;font-size:16px}
-button{background:#8c6ce5;color:white;border:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma;background:#fff4fb;color:#44365d}
+header{background:linear-gradient(120deg,#9876ec,#f18ac5);color:white;text-align:center;padding:25px}
+header h1{margin:5px}
+main{max-width:850px;margin:20px auto;padding:12px}
+.card{background:white;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 15px #e8d9ed}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font:inherit}
+button{border:0;border-radius:12px;padding:12px 18px;margin:5px;background:#9876ec;color:white;font:inherit;cursor:pointer}
+button:hover{background:#7958d0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.item{background:#fff0f8;border-radius:12px;padding:12px;margin:8px 0}
+.hidden{display:none}
+h2{color:#8b69d6}
 </style>
 </head>
 <body>
 <header>
 <h1>⭐ Star Kids ⭐</h1>
-<p>به مدرسه ستاره‌ها خوش آمدید!</p>
+<p>مدرسه‌ای برای یادگیری و درخشش ستاره‌ها</p>
 </header>
 <main>
+<section id="login" class="card">
+<h2>🌈 ورود به مدرسه</h2>
+<p>این صفحه فعلاً نمایشی است؛ اطلاعات واقعی وارد نکنید.</p>
+<input id="name" placeholder="نام نمایشی">
+<select id="role">
+<option value="student">دانش‌آموز</option>
+<option value="teacher">معلم</option>
+</select>
+<button onclick="enter()">ورود آزمایشی</button>
+</section>
+
+<section id="panel" class="hidden">
 <div class="card">
-<h2>ورود به مدرسه</h2>
-<input id="username" placeholder="نام کاربری">
-<br>
-<input id="password" type="password" placeholder="رمز عبور">
-<br>
-<button onclick="login()">ورود</button>
-<p id="message"></p>
+<h2 id="welcome">خوش آمدی!</h2>
+<nav>
+<button onclick="show('home')">خانه 🏠</button>
+<button onclick="show('schedule')">برنامه 📅</button>
+<button onclick="show('homework')">تکالیف 📚</button>
+<button onclick="show('grades')">نمرات 📝</button>
+<button onclick="show('books')">کتابخانه 📖</button>
+<button onclick="show('attendance')">حضور و غیاب ⭐</button>
+</nav>
 </div>
+
+<div id="home" class="card">
+<h2>🏠 خانه</h2>
+<p id="message">به مدرسه ستاره‌ها خوش آمدی! امیدواریم روز خوبی داشته باشی.</p>
+<div id="editWelcome" class="hidden">
+<textarea id="welcomeText">به مدرسه ستاره‌ها خوش آمدی!</textarea>
+<button onclick="saveWelcome()">ذخیره پیام نمایشی</button>
+</div>
+</div>
+
+<div id="schedule" class="card hidden">
+<h2>📅 برنامه هفتگی</h2>
+<div id="scheduleList"></div>
+</div>
+
+<div id="homework" class="card hidden">
+<h2>📚 تکالیف</h2>
+<div id="homeworkList"></div>
+<div id="teacherHomework" class="hidden">
+<input id="subject" placeholder="نام درس">
+<textarea id="task" placeholder="توضیح تکلیف"></textarea>
+<button onclick="addHomework()">ثبت تکلیف نمایشی</button>
+</div>
+</div>
+
+<div id="grades" class="card hidden">
+<h2>📝 نمرات</h2>
+<div id="gradeList">هنوز نمره‌ای ثبت نشده است.</div>
+<div id="teacherGrade" class="hidden">
+<input id="studentName" placeholder="نام نمایشی دانش‌آموز">
+<input id="grade" type="number" min="0" max="20" placeholder="نمره از ۲۰">
+<button onclick="addGrade()">ثبت نمره نمایشی</button>
+</div>
+</div>
+
+<div id="books" class="card hidden">
+<h2>📖 کتابخانه</h2>
+<p>کتاب‌های آموزشی در این بخش قرار می‌گیرند.</p>
+<p>بارگذاری PDF در نسخهٔ آنلاین بعدی اضافه می‌شود.</p>
+</div>
+
+<div id="attendance" class="card hidden">
+<h2>⭐ حضور و غیاب</h2>
+<p>ثبت و مشاهدهٔ حضور و غیاب در نسخهٔ آنلاین بعدی فعال می‌شود.</p>
+</div>
+
 <div class="card">
-<h2>🌈 درباره Star Kids</h2>
-<p>اینجا یادگیری، دوستی و پیشرفت در کنار هم هستند.</p>
+<button onclick="logout()">خروج</button>
 </div>
+</section>
 </main>
 <script>
-function login(){
-document.getElementById('message').textContent=
-'سامانه ورود آزمایشی است و هنوز حساب کاربری واقعی تنظیم نشده است.';
+let role="student";
+let homework=[];
+let grades=[];
+const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه"];
+
+function enter(){
+ const n=document.getElementById("name").value.trim();
+ if(!n){alert("لطفاً یک نام نمایشی بنویس.");return;}
+ role=document.getElementById("role").value;
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("panel").classList.remove("hidden");
+ document.getElementById("welcome").textContent="سلام "+n+"! ⭐";
+ document.getElementById("editWelcome").classList.toggle("hidden",role!=="teacher");
+ document.getElementById("teacherHomework").classList.toggle("hidden",role!=="teacher");
+ document.getElementById("teacherGrade").classList.toggle("hidden",role!=="teacher");
+ makeSchedule();
+ show("home");
 }
+function show(id){
+ ["home","schedule","homework","grades","books","attendance"].forEach(x=>
+ document.getElementById(x).classList.toggle("hidden",x!==id));
+}
+function makeSchedule(){
+ document.getElementById("scheduleList").innerHTML=
+ days.map(d=>`<div class="item"><b>${d}</b><br>برنامهٔ کلاس در این قسمت قرار می‌گیرد.</div>`).join("");
+}
+function saveWelcome(){
+ document.getElementById("message").textContent=document.getElementById("welcomeText").value;
+}
+function addHomework(){
+ let s=document.getElementById("subject").value;
+ let t=document.getElementById("task").value;
+ if(!s||!t)return alert("نام درس و توضیح تکلیف را بنویس.");
+ homework.push({s,t});
+ renderHomework();
+ document.getElementById("subject").value="";
+ document.getElementById("task").value="";
+}
+function renderHomework(){
+ document.getElementById("homeworkList").innerHTML=homework.length?
+ homework.map(x=>`<div class="item"><b>${x.s}</b><p>${x.t}</p></div>`).join(""):
+ "هنوز تکلیفی ثبت نشده است.";
+}
+function addGrade(){
+ let n=document.getElementById("studentName").value;
+ let g=Number(document.getElementById("grade").value);
+ if(!n||!Number.isFinite(g)||g<0||g>20)return alert("نام و نمرهٔ معتبر از ۰ تا ۲۰ وارد کن.");
+ grades.push({n,g});
+ document.getElementById("gradeList").innerHTML=grades.map(x=>
+ `<div class="item">${x.n}: ${x.g} از ۲۰</div>`).join("");
+}
+function logout(){
+ document.getElementById("panel").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+}
+renderHomework();
 </script>
 </body>
 </html>
